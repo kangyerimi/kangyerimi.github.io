@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="내 이름은 코난, 탐정이죠 - 코난의 포트폴리오 웹사이트">
+<title>내 이름은 코난, 탐정이죠 | 코난의 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== 1. 헤더 (로고 + 메뉴 + 버튼) ========== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="logo">코난</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-buttons">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== 본문 시작 ========== -->
+  <main>
+
+    <!-- ========== 2. Hero (첫 인사 화면) ========== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <p class="hero-greeting">Hello! 👋</p>
+        <h1 class="hero-title">안녕하세요, <span class="highlight">코난</span>입니다.</h1>
+        <p class="hero-desc" id="hero-desc">내 이름은 코난, 탐정이죠.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. About (자기소개) ========== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content reveal">
+          <img src="images/profile.png" alt="코난의 프로필 사진" class="about-img">
+          <div class="about-text">
+            <p>안녕하세요! 저는 <strong>코난</strong>이에요.</p>
+            <p><strong>내 이름은 코난, 탐정이죠.</strong> 코딩 속 수수께끼를 하나씩 풀어가며 배운 것들을 이곳에 기록하고 있어요.</p> 🌱</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. Skills (기술 스택) ========== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <ul class="skills-list reveal">
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">🧱</span>
+            <h3>HTML</h3>
+            <p>웹페이지의 뼈대와 구조를 만들어요</p>
+          </li>
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">🎨</span>
+            <h3>CSS</h3>
+            <p>색, 배치, 반응형 화면을 꾸며요</p>
+          </li>
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">⚡</span>
+            <h3>JavaScript</h3>
+            <p>클릭하면 반응하는 움직임을 만들어요</p>
+          </li>
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">🐍</span>
+            <h3>Python</h3>
+            <p>간단한 프로그램과 시뮬레이터를 만들어 봤어요</p>
+          </li>
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">🐳</span>
+            <h3>Docker</h3>
+            <p>개발 환경을 상자에 담아 설정해 봤어요</p>
+          </li>
+          <li class="skill-card">
+            <span class="skill-icon" aria-hidden="true">🐙</span>
+            <h3>Git &amp; GitHub</h3>
+            <p>코드를 저장하고 기록을 관리해요</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 5. Projects (GitHub API로 채울 곳) ========== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">GitHub에서 직접 불러온 저장소들이에요.</p>
+
+        !-- 언어별 필터 버튼이 들어갈 자리 (보너스) -->
+        <div class="filter-buttons" id="filter-buttons"></div>
+
+        <!-- 로딩 / 에러 / 빈 상태 메시지가 들어갈 자리 (10단계에서 JS로 채워요) -->
+        <div class="projects-status" id="projects-status"></div>
+
+        <!-- 프로젝트 카드들이 들어갈 자리 (10단계에서 JS로 채워요) -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 6. Contact (문의 폼) ========== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-desc">궁금한 점이 있다면 편하게 연락 주세요!</p>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요">
+            <p class="error-message" id="name-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" name="email" placeholder="example@email.com">
+            <p class="error-message" id="email-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 적어주세요"></textarea>
+            <p class="error-message" id="message-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="success-message" id="success-message"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+  <!-- ========== 본문 끝 ========== -->
+
+  <!-- ========== 7. Footer ========== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 코난. All rights reserved.</p>
+      <ul class="social-links">
+        <li><a href="https://github.com/kangyerimi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:radiancy6@naver.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 가기 버튼 (7단계에서 동작하게 만들어요) -->
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>

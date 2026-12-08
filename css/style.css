@@ -1,0 +1,797 @@
+/* =====================================================
+   1. CSS 변수 - 라이트 모드 (기본 = 낮 세트)
+   ===================================================== */
+:root {
+  /* 🎨 색상 */
+  --color-bg: #f8fafc;
+  --color-bg-alt: #ffffff;
+  --color-text: #1e293b;
+  --color-text-sub: #64748b;
+  --color-primary: #1e40af;
+  --color-primary-hover: #1e3a8a;
+  --color-accent: #dc2626;
+  --color-border: #e2e8f0;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --color-header-scrolled: rgba(255, 255, 255, 0.95);
+
+  /* 🌫 그림자 */
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.15);
+
+  /* 🔤 폰트 */
+  --font-main: 'Noto Sans KR', sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 2rem;
+  --fs-hero: 2.25rem;
+
+  /* 📏 간격 */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+
+  /* 🧩 기타 */
+  --radius: 12px;
+  --transition: 0.3s ease;
+  --header-height: 64px;
+}
+
+/* =====================================================
+   2. CSS 변수 - 다크 모드 (밤 세트)
+   ===================================================== */
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-bg-alt: #1e293b;
+  --color-text: #e2e8f0;
+  --color-text-sub: #94a3b8;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-accent: #f87171;
+  --color-border: #334155;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-header-scrolled: rgba(15, 23, 42, 0.95);
+
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================================================
+   3. 기본 설정
+   ===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* =====================================================
+   4. 공통 클래스
+   ===================================================== */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+.section-title {
+  font-size: var(--fs-xl);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--color-text-sub);
+  margin-bottom: var(--space-lg);
+}
+
+.highlight {
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   5. 헤더 & 내비게이션 (Flexbox 🚂)
+   ===================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: 100;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 100%;
+}
+
+.logo {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--space-md);
+  margin-left: auto;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+/* =====================================================
+   6. Hero (첫 화면)
+   ===================================================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--header-height);
+}
+
+.hero-greeting {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.hero-title {
+  font-size: var(--fs-hero);
+  line-height: 1.3;
+  margin: var(--space-xs) 0;
+}
+
+.hero-desc {
+  font-size: var(--fs-lg);
+  color: var(--color-text-sub);
+  margin-bottom: var(--space-lg);
+  min-height: 1.7em;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* =====================================================
+   7. 버튼 공통 모양
+   ===================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background-color var(--transition), color var(--transition),
+              transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-outline {
+  color: var(--color-primary);
+}
+
+/* =====================================================
+   8. About (Flexbox 🚂)
+   ===================================================== */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.about-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--color-primary);
+  box-shadow: var(--shadow);
+}
+
+.about-text p {
+  margin-bottom: var(--space-sm);
+}
+
+/* =====================================================
+   9. Skills (Grid 🥚)
+   ===================================================== */
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-md);
+}
+
+.skill-card {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.skill-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.skill-card h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.skill-card p {
+  font-size: var(--fs-sm);
+  color: var(--color-text-sub);
+}
+
+/* =====================================================
+   10. Projects (Grid 🥚)
+   ===================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-md);
+}
+
+/* =====================================================
+   11. Contact 폼 (Flexbox 🚂)
+   ===================================================== */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color var(--transition);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.error-message {
+  min-height: 1.2em;
+  font-size: var(--fs-sm);
+  color: var(--color-error);
+}
+
+.success-message {
+  text-align: center;
+  font-weight: 500;
+  color: var(--color-success);
+}
+
+.contact-form .btn {
+  align-self: center;
+}
+
+/* =====================================================
+   12. Footer (Flexbox 🚂)
+   ===================================================== */
+.footer {
+  padding: var(--space-md) 0;
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--fs-sm);
+  color: var(--color-text-sub);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* =====================================================
+   13. 모바일 메뉴 & 햄버거 버튼 (📱 기본 = 휴대폰)
+   ===================================================== */
+.nav-menu {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: var(--space-xs) 0;
+  background-color: var(--color-bg-alt);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity var(--transition), transform var(--transition),
+              visibility var(--transition);
+}
+
+.nav-menu.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-menu li {
+  width: 100%;
+  text-align: center;
+}
+
+.nav-link {
+  display: block;
+  padding: var(--space-sm);
+}
+
+.nav-buttons {
+  margin-left: auto;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =====================================================
+   14. hover 효과 + transition
+   ===================================================== */
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.skill-card {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.theme-toggle {
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-border);
+  transform: rotate(20deg);
+}
+
+.social-links a {
+  transition: color var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--color-primary);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.2);
+}
+
+/* =====================================================
+   15. 📟 태블릿 (768px 이상)
+   ===================================================== */
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+
+  .nav-menu {
+    position: static;
+    flex-direction: row;
+    gap: var(--space-md);
+    width: auto;
+    margin-left: auto;
+    padding: 0;
+    background-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-menu li {
+    width: auto;
+  }
+
+  .nav-link {
+    padding: 0;
+  }
+
+  .nav-buttons {
+    margin-left: 0;
+  }
+
+  :root {
+    --fs-hero: 3rem;
+    --fs-xl: 2.25rem;
+  }
+
+  .about-content {
+    flex-direction: row;
+  }
+
+  .about-img {
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* =====================================================
+   16. 💻 데스크톱 (1024px 이상)
+   ===================================================== */
+@media (min-width: 1024px) {
+  :root {
+    --fs-hero: 3.75rem;
+    --space-xl: 7rem;
+  }
+
+  .about-content {
+    gap: var(--space-xl);
+  }
+
+  .contact-form {
+    padding: var(--space-lg);
+  }
+}/* =====================================================
+   17. 스크롤 반응 (7단계)
+   ===================================================== */
+
+/* 🎩 스크롤을 60px 이상 내리면 JS가 scrolled 이름표를 붙여요 */
+.header.scrolled {
+  background-color: var(--color-header-scrolled);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);   /* 뒤 배경을 살짝 흐리게 (유리 느낌) */
+}
+
+/* ⬆ 맨 위로 버튼 */
+.scroll-top {
+  position: fixed;              /* 화면에 고정 */
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+
+  /* 처음에는 숨겨두기 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity var(--transition), visibility var(--transition),
+              transform var(--transition), background-color var(--transition);
+}
+
+/* 300px 이상 내리면 JS가 show 이름표를 붙여요 */
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-3px);
+}
+
+/* ✨ 스크롤 애니메이션: 처음엔 투명하고 살짝 아래에 */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* 화면에 들어오면 JS가 visible 이름표를 붙여요 → 스르륵 나타남 */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}/* =====================================================
+   18. 폼 검사 (9단계)
+   JS가 잘못된 칸에 invalid 이름표를 붙여요
+   ===================================================== */
+.form-group input.invalid,
+.form-group textarea.invalid {
+  border-color: var(--color-error);   /* 빨간 테두리 */
+}
+
+.form-group input.invalid:focus,
+.form-group textarea.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);  /* 빨간 빛 */
+}/* =====================================================
+   19. Projects 상태 메시지 & 카드 (10단계)
+   ===================================================== */
+
+/* 상태 메시지 영역 (로딩 / 에러 / 빈 상태) */
+.projects-status {
+  text-align: center;
+  color: var(--color-text-sub);
+}
+
+.projects-status:empty {
+  display: none;   /* 내용이 없으면 자리도 차지하지 않기 */
+}
+
+/* 🔄 로딩 스피너: 테두리 한쪽만 색칠해서 빙글빙글 돌리기 */
+.spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--space-sm);
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status-error {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.status-detail {
+  font-size: var(--fs-sm);
+  margin: var(--space-xs) 0 var(--space-md);
+}
+
+/* 🗂 프로젝트 카드 */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.project-title {
+  font-size: var(--fs-lg);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;   /* 긴 저장소 이름이 카드 밖으로 넘치지 않게 */
+}
+
+.project-desc {
+  flex-grow: 1;              /* 설명이 짧아도 카드 높이를 맞추기 */
+  color: var(--color-text-sub);
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: var(--fs-sm);
+  color: var(--color-text-sub);
+}
+
+.project-link {
+  align-self: flex-start;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}/* =====================================================
+   20. 보너스: 언어별 필터 버튼 + 타자기 효과
+   ===================================================== */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.filter-buttons:empty {
+  display: none;
+}
+
+.filter-btn {
+  padding: 0.4rem 1rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: background-color var(--transition), color var(--transition),
+              border-color var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 지금 선택된 필터 버튼 */
+.filter-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* ⌨ 타자기 효과: 깜빡이는 커서 | */
+.hero-desc.typing::after {
+  content: '|';
+  margin-left: 2px;
+  color: var(--color-accent);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
