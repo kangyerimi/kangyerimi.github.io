@@ -142,20 +142,18 @@ let currentTheme = localStorage.getItem(THEME_KEY) || (systemPrefersDark ? 'dark
 
 // 🎨 상태를 화면에 그리는 함수
 const renderTheme = () => {
-  const html = document.documentElement;  // <html> 태그
+  const html = document.documentElement;   // <html> 태그
+  const isDark = currentTheme === 'dark';
 
-  if (currentTheme === 'dark') {
-    html.setAttribute('data-theme', 'dark');  // 밤 세트 켜기
-  } else {
-    html.removeAttribute('data-theme');       // 밤 세트 끄기 (낮 세트로)
-  }
+  // ✅ 클래스 토글: dark 클래스를 붙이거나 떼기 (CSS의 html.dark 선택자가 반응)
+  html.classList.toggle('dark', isDark);
+  // data-theme 속성도 함께 맞추기 (CSS의 [data-theme="dark"] 선택자가 반응)
+  html.setAttribute('data-theme', currentTheme);
 
-  // 버튼 아이콘 바꾸기: 다크일 땐 ☀️(낮으로 바꾸기), 라이트일 땐 🌙(밤으로 바꾸기)
-  themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-  themeToggle.setAttribute(
-    'aria-label',
-    currentTheme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'
-  );
+  // 버튼 아이콘과 접근성 정보
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-pressed', isDark);
+  themeToggle.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
 };
 
 // 🔄 버튼을 눌렀을 때 할 일

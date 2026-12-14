@@ -57,7 +57,7 @@
       <div class="container">
         <h2 class="section-title">About Me</h2>
         <div class="about-content reveal">
-          <img src="images/profile.png" alt="코난의 프로필 사진" class="about-img">
+          <img src="images/profile.jpg" alt="코난의 프로필 사진" class="about-img" width="260" height="260" loading="lazy" decoding="async">
           <div class="about-text">
             <p>안녕하세요! 저는 <strong>코난</strong>이에요.</p>
             <p><strong>내 이름은 코난, 탐정이죠.</strong> 코딩 속 수수께끼를 하나씩 풀어가며 배운 것들을 이곳에 기록하고 있어요.</p> 🌱</p>
@@ -131,19 +131,19 @@
         <form class="contact-form reveal" id="contact-form" novalidate>
           <div class="form-group">
             <label for="name">이름</label>
-            <input type="text" id="name" name="name" placeholder="이름을 입력하세요">
-            <p class="error-message" id="name-error"></p>
+            <input type="text" id="name" name="name" placeholder="이름을 입력하세요" aria-describedby="name-error">
+            <p class="error-message" id="name-error" role="status"></p>
           </div>
 
           <div class="form-group">
             <label for="email">이메일</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com">
+            <input type="email" id="email" name="email" placeholder="example@email.com" aria-describedby="email-error">
             <p class="error-message" id="email-error"></p>
           </div>
 
           <div class="form-group">
             <label for="message">메시지</label>
-            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 적어주세요"></textarea>
+            <textarea id="message" name="message" rows="5" placeholder="하고 싶은 말을 적어주세요" aria-describedby="message-error></textarea>
             <p class="error-message" id="message-error"></p>
           </div>
 
