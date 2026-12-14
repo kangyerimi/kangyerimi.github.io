@@ -39,6 +39,7 @@
 21. [검증 방법 요약](#21-검증-방법-요약)
 22. [개념 정리](#22-개념-정리)
 23. [배운 점과 향후 개선](#23-배운-점과-향후-개선)
+24. [평가 피드백 반영 내역](#24-평가-피드백-반영-내역)
 
 ---
 
@@ -49,9 +50,9 @@
 | 영역 | 한 일 |
 |---|---|
 | HTML | `header`, `nav`, `main`, `section`, `article`, `footer` 시맨틱 태그로 6개 섹션(Hero, About, Skills, Projects, Contact, Footer) 구성 |
-| CSS | `:root` 변수로 색상 · 폰트 · 간격 정의, `[data-theme="dark"]` 다크 모드 변수, Flexbox · Grid 레이아웃, 모바일 퍼스트 반응형 |
+| CSS | `:root` 변수로 색상 · 폰트 · 간격 정의, `[data-theme="dark"]` · `html.dark` 다크 모드 변수, Flexbox · Grid 레이아웃, 모바일 퍼스트 반응형 |
 | 인터랙션 | 햄버거 메뉴, 부드러운 스크롤, 스크롤 탑 버튼, 네비게이션 배경 변경, 스크롤 애니메이션(Intersection Observer) |
-| 상태 유지 | 다크 모드 설정을 `localStorage`에 저장 → 새로고침 후에도 유지 |
+| 상태 유지 | 다크 모드를 `classList.toggle('dark')`로 전환하고 `localStorage`에 저장 → 새로고침 후에도 유지 |
 | 폼 | 필수값 · 이메일 형식 검사, 입력 칸 아래 에러 메시지, `event.preventDefault()` 후 성공 메시지 |
 | API 연동 | `fetch` + `async/await`로 GitHub 저장소 목록을 불러와 카드로 렌더링, 로딩 · 성공 · 에러 · 빈 상태 UI |
 | 보너스 | 언어별 프로젝트 필터, 타이핑 효과, 시스템 다크 모드 감지 (`prefers-color-scheme`) |
@@ -107,14 +108,14 @@ code kangyerimi.github.io
 - [x] [시맨틱 태그 · 6개 섹션 · 앵커 링크 · alt · label for-id](#8-html-구조-시맨틱-마크업)
 - [x] [CSS 변수(`:root`) + 다크 모드 변수(`[data-theme="dark"]`)](#9-css-변수와-다크-모드-변수)
 - [x] [네비게이션 Flexbox / Projects 카드 Grid(auto-fit, minmax)](#10-레이아웃-flexbox--grid)
-- [x] [모바일 퍼스트, 768px · 1024px 브레이크포인트, 모바일 햄버거 버튼](#11-반응형-디자인)
+- [x] [모바일 퍼스트(초기 로딩 이점 포함), 768px · 1024px 브레이크포인트, 모바일 햄버거 버튼](#11-반응형-디자인)
 - [x] [버튼 · 카드 hover + transition, 카드 box-shadow](#113-시각-효과)
 - [x] [`defer`, `const`/`let`, `addEventListener` (onclick · 인라인 스타일 미사용)](#12-햄버거-메뉴와-부드러운-스크롤)
 - [x] [햄버거 메뉴 토글 (`classList.toggle('active')`)](#121-햄버거-메뉴-토글)
 - [x] [부드러운 스크롤](#122-부드러운-스크롤)
 - [x] [스크롤 탑 버튼 (300px) · 네비게이션 배경 변경 (60px)](#131-네비게이션-배경-변경과-스크롤-탑-버튼)
 - [x] [스크롤 애니메이션 (Intersection Observer, threshold 0.2)](#132-스크롤-애니메이션)
-- [x] [다크 모드 토글 + localStorage 유지](#14-다크-모드와-로컬스토리지)
+- [x] [다크 모드 토글 (`classList.toggle('dark')`) + localStorage 유지](#14-다크-모드와-로컬스토리지)
 - [x] [폼 필수값 · 이메일 형식 검사, 에러 메시지, preventDefault, 성공 메시지](#15-폼-유효성-검사)
 - [x] [fetch + async/await, try/catch, 로딩 · 성공 · 에러 · 빈 상태 UI, 403 처리](#16-github-api-연동)
 - [x] [화살표 함수, 템플릿 리터럴, 구조분해 할당, map · filter · forEach](#22-개념-정리)
@@ -199,14 +200,14 @@ kangyerimi.github.io/
 
 과제에서 자유롭게 정하되 README에 명시하라고 한 값입니다.
 
-| 항목 | 값 | 위치 |
-|---|---|---|
-| 네비게이션 배경 변경 | **스크롤 60px 이상** | `main.js` → `HEADER_SCROLL_POINT` |
-| 스크롤 탑 버튼 표시 | **스크롤 300px 이상** | `main.js` → `SCROLL_TOP_POINT` |
-| Intersection Observer threshold | **0.2** (요소가 20% 보이면 실행) | `main.js` → `revealObserver` |
-| 브레이크포인트 | **768px** (태블릿) / **1024px** (데스크톱) | `style.css` 15 · 16 |
-| 타이핑 효과 속도 | **120ms** (한 글자당) | `main.js` → `TYPING_SPEED` |
-| Projects에서 제외한 저장소 | 포크 저장소, `-`, `test-again`, `test-3-1` | `main.js` → `HIDDEN_REPOS` |
+| 항목 | 값 | 정한 이유 | 위치 |
+|---|---|---|---|
+| 네비게이션 배경 변경 | **스크롤 60px 이상** | 헤더 높이(`--header-height: 64px`)와 비슷한 거리. 본문이 헤더 아래로 들어가기 시작하는 시점에 배경을 깔아 글자 겹침을 막음 | `main.js` → `HEADER_SCROLL_POINT` |
+| 스크롤 탑 버튼 표시 | **스크롤 300px 이상** | 첫 화면(Hero) 일부를 지나 "되돌아갈 필요"가 생기는 거리. 맨 위 근처에서는 버튼이 내용을 가리지 않도록 숨김 | `main.js` → `SCROLL_TOP_POINT` |
+| Intersection Observer threshold | **0.2** (요소가 20% 보이면 실행) | 0에 가까우면 화면 밖에서 애니메이션이 끝나 버리고, 너무 크면 요소가 한참 보인 뒤에야 나타남. 과제 권장값(0.2 이상) 중 가장 자연스러운 값 | `main.js` → `revealObserver` |
+| 브레이크포인트 | **768px** (태블릿) / **1024px** (데스크톱) | 과제 지정값. 세로 태블릿 · 노트북 너비의 일반적인 경계 | `style.css` 15 · 16 |
+| 타이핑 효과 속도 | **120ms** (한 글자당) | 소개 문장(14자)이 약 1.7초 안에 끝나 기다리는 느낌이 없도록 | `main.js` → `TYPING_SPEED` |
+| Projects에서 제외한 저장소 | 포크 저장소, `-`, `test-again`, `test-3-1` | 연습용 · 테스트용 저장소는 포트폴리오에 맞지 않아 제외 | `main.js` → `HIDDEN_REPOS` |
 
 ---
 
@@ -235,6 +236,18 @@ kangyerimi.github.io/
 | `article` | 프로젝트 카드처럼 따로 떼어 놓아도 의미가 완성되는 독립 콘텐츠 |
 | `ul > li` | Skills는 순서가 없는 목록이므로 목록 태그 사용 |
 | 제목 단계 | 페이지 제목 `h1` 1개, 섹션 제목 `h2`, 카드 제목 `h3` |
+
+**섹션별 역할**
+
+| 영역 | 태그 | 역할 |
+|---|---|---|
+| 헤더 | `header` > `nav` | 사이트 이름(로고)과 섹션 이동 메뉴. 모든 위치에서 접근할 수 있도록 상단 고정 |
+| Hero | `section#hero` | 페이지 제목(`h1`)과 첫인사, 다음 행동을 유도하는 CTA 버튼 2개 |
+| About | `section#about` | 프로필 이미지와 자기소개 |
+| Skills | `section#skills` > `ul` > `li` | 순서가 없는 기술 목록이므로 목록 태그 사용 |
+| Projects | `section#projects` > `article` | 카드 하나가 저장소 하나. 제목 · 설명 · 링크를 모두 갖춰 **따로 떼어 내도 의미가 완성**되므로 `article` 사용 |
+| Contact | `section#contact` > `form` | 라벨과 연결된 입력 칸, 에러 · 성공 메시지 영역 |
+| 푸터 | `footer` | 저작권과 외부 링크. 본문과 분리된 부가 정보 |
 
 **시맨틱 태그를 쓴 이유**
 - 화면 읽기 프로그램이 "배너 · 탐색 · 본문 · 바닥글"을 구분해서 읽을 수 있음 (접근성)
@@ -320,12 +333,27 @@ kangyerimi.github.io/
 | 간격 | `--space-sm` ~ `--space-xl` | 여백 규칙을 통일 |
 | 기타 | `--radius`, `--transition`, `--header-height` | 둥글기 · 전환 속도 · 헤더 높이를 한곳에서 관리 |
 
-### 9.2 다크 모드 변수 (`[data-theme="dark"]`)
-
-같은 변수 이름에 다른 값을 넣은 세트를 하나 더 정의했습니다. `<html>`에 `data-theme="dark"`가 붙으면 이 값이 `:root` 값을 덮어씁니다.
+**간격 변수 사용 예:** 섹션 · 카드 · 폼의 여백을 모두 같은 간격 단계(`xs` 8px → `sm` 16px → `md` 24px → `lg` 48px → `xl` 80px)에서 골라 썼습니다.
 
 ```css
-[data-theme="dark"] {
+.section      { padding: var(--space-xl) 0; }             /* 섹션 위아래 여백 */
+.skill-card   { padding: var(--space-md); }               /* 카드 안쪽 여백 */
+.skills-list  { gap: var(--space-md); }                   /* 카드 사이 간격 */
+.section-desc { margin-bottom: var(--space-lg); }         /* 설명과 목록 사이 */
+html          { scroll-padding-top: var(--header-height); } /* 앵커 이동 시 헤더 높이만큼 띄우기 */
+
+@media (min-width: 1024px) {
+  :root { --space-xl: 7rem; }   /* 데스크톱에서는 변수 값 하나로 모든 섹션 여백이 넓어짐 */
+}
+```
+
+### 9.2 다크 모드 변수 (`[data-theme="dark"]`)
+
+같은 변수 이름에 다른 값을 넣은 세트를 하나 더 정의했습니다. `<html>`에 `dark` 클래스(또는 `data-theme="dark"` 속성)가 붙으면 이 값이 `:root` 값을 덮어씁니다.
+
+```css
+[data-theme="dark"],
+html.dark {
   --color-bg: #0f172a;
   --color-bg-alt: #1e293b;
   --color-text: #e2e8f0;
@@ -342,6 +370,8 @@ kangyerimi.github.io/
 | ![라이트](./screenshots/css-light.png) | ![다크 테스트](./screenshots/css-dark-test.png) |
 
 > 📸 **증빙:** 같은 CSS에서 `data-theme` 속성 유무만으로 색 세트가 바뀜 (이 시점은 레이아웃 작성 전)
+
+> 💡 과제 요구사항의 `[data-theme="dark"]` 선택자와, JavaScript의 `classList.toggle('dark')`로 붙는 `html.dark` 선택자를 **같은 변수 세트에 함께 연결**했습니다. JavaScript는 테마를 바꿀 때 클래스와 속성을 함께 맞추므로 두 방식이 항상 같은 상태를 가리킵니다 ([14장](#14-다크-모드와-로컬스토리지)).
 
 ### 9.3 기본 설정
 
@@ -422,7 +452,16 @@ Flexbox는 네비게이션 외에도 **한 줄로 정렬하는 곳**에 사용�
 |---|---|---|
 | 차원 | **1차원** (가로 또는 세로 한 줄) | **2차원** (행과 열 동시) |
 | 기준 | 내용의 크기에 맞춰 한 줄로 흘려보낼 때 | 칸의 크기를 맞춰 격자로 배치할 때 |
+| 유연성 | 아이템 수나 내용 길이가 바뀌어도 남는 공간을 알아서 나눔 (`margin-left: auto`, `flex-wrap`) | 칸 크기 규칙(`minmax`)만 정하면 아이템 수와 화면 너비에 따라 행 · 열이 자동으로 늘고 줄어듦 |
 | 이 프로젝트 | 네비게이션, 버튼 묶음, 폼, Footer | Skills 카드, Projects 카드 |
+
+| 레이아웃 | 선택 | 이유 |
+|---|---|---|
+| 네비게이션 | Flexbox | 로고 · 메뉴 · 버튼이 한 줄이고, 메뉴만 오른쪽 끝으로 밀어야 함 |
+| Hero 버튼 | Flexbox | 버튼 2개를 가운데 정렬하고, 좁으면 줄바꿈 |
+| About | Flexbox | 모바일 세로 → 태블릿 가로로 **방향만** 바꾸면 됨 (`flex-direction`) |
+| 문의 폼 | Flexbox | 라벨 · 입력 칸 · 에러 메시지를 세로로 쌓고 간격만 맞추면 됨 |
+| Skills · Projects | Grid | 개수가 바뀌는 카드를 **같은 너비**로 맞춰 여러 줄에 배치해야 함 |
 
 ---
 
@@ -455,6 +494,27 @@ Flexbox는 네비게이션 외에도 **한 줄로 정렬하는 곳**에 사용�
 | Footer | 세로 정렬 | 양 끝 정렬 | 양 끝 정렬 |
 
 > 💡 미디어 쿼리 안에서는 개별 요소 대신 **`:root`의 폰트 변수 값만** 바꿨습니다. 그 변수를 쓰는 모든 곳의 크기가 함께 바뀌어서 수정할 곳이 줄었습니다.
+
+#### 모바일 퍼스트를 선택한 이유 (성능 · 초기 로딩)
+
+| 관점 | 데스크톱 퍼스트 (`max-width`) | 모바일 퍼스트 (`min-width`) · 이 프로젝트 |
+|---|---|---|
+| 모바일에서 적용되는 규칙 | 데스크톱 스타일 위에 모바일용 규칙을 **덮어써서 되돌림** | 기본 규칙만 적용, `min-width` 블록은 조건이 맞지 않아 **적용되지 않음** |
+| 스타일 계산 | 같은 요소에 규칙이 여러 겹 쌓여 계산할 양이 늘어남 | 덮어쓸 규칙이 없어 계산할 스타일이 적음 |
+| 성능이 낮은 기기 | 가장 느린 기기가 가장 많은 규칙을 처리 | 가장 느린 기기가 가장 적은 규칙을 처리 |
+| 콘텐츠 우선순위 | 큰 화면에 맞춘 뒤 덜어냄 | 작은 화면에 꼭 필요한 것부터 배치하고 큰 화면에서 덧붙임 |
+
+CSS 파일 자체는 화면 크기와 관계없이 한 번에 내려받기 때문에 **용량이 줄어드는 것은 아닙니다.** 대신 휴대폰은 조건이 맞지 않는 `min-width` 블록을 적용하지 않으므로, 데스크톱 규칙을 되돌리는 작업 없이 기본 규칙만으로 첫 화면을 그립니다. 처리 능력과 네트워크가 가장 약한 기기가 가장 가벼운 규칙을 처리하는 구조입니다.
+
+초기 로딩을 위해 함께 적용한 것:
+
+| 항목 | 적용 | 효과 |
+|---|---|---|
+| 스크립트 로딩 | `<script src="js/main.js" defer>` | HTML 파싱을 막지 않고 내려받은 뒤, 파싱이 끝나면 실행 |
+| 웹 폰트 | `preconnect` + `display=swap` | 폰트 서버 연결을 미리 열고, 폰트를 받기 전에도 기본 글꼴로 글자를 먼저 표시 |
+| 프로필 이미지 | `width` · `height` 지정, `loading="lazy"`, `decoding="async"` | 이미지 자리를 미리 확보해 레이아웃이 밀리지 않게 하고, 화면 아래쪽 이미지는 필요할 때 로드 |
+| 외부 라이브러리 | 사용하지 않음 | 프레임워크 · CSS 라이브러리 다운로드 없이 HTML · CSS · JS 3개 파일만 로드 |
+| 아이콘 | 이모지 사용 | 아이콘 폰트 · 이미지 파일 추가 요청 없음 |
 
 | 모바일 (375px) | 태블릿 (800px) | 데스크톱 (1280px) |
 |:---:|:---:|:---:|
@@ -516,6 +576,16 @@ Flexbox는 네비게이션 외에도 **한 줄로 정렬하는 곳**에 사용�
 | 이벤트 연결 | HTML `onclick` 속성 없이 모두 `addEventListener` |
 | 스타일 변경 | 인라인 스타일(`style="..."`) 없이 `classList`로 클래스만 조작 |
 | 기본 흐름 | ① `querySelector`로 요소 찾기 → ② `addEventListener`로 이벤트 연결 → ③ 상태 변경 → ④ `classList` · `textContent` · `innerHTML`로 화면 반영 |
+| 중복 등록 방지 | 이벤트는 페이지 로드 시 **한 번만** 연결. 다시 그려지는 요소에는 직접 연결하지 않음 (아래 표) |
+
+**이벤트 중복 등록을 막은 방법**
+
+| 상황 | 문제가 될 수 있는 것 | 처리 |
+|---|---|---|
+| 필터 버튼 | `renderProjects()`마다 버튼이 새로 생김 → 렌더링할 때마다 버튼에 연결하면 관리할 리스너가 계속 늘어남 | 부모 `#filter-buttons`에 **한 번만** 연결하는 이벤트 위임 ([17.1](#171-언어별-프로젝트-필터)) |
+| 다시 시도 버튼 | 에러 화면을 그릴 때마다 버튼이 새로 생김 | `innerHTML`로 이전 버튼을 통째로 지우고 새 버튼에 1번만 연결 → 버튼 1개당 리스너 1개 |
+| 스크롤 애니메이션 | 이미 나타난 요소를 계속 관찰하면 콜백이 반복 실행됨 | 한 번 나타난 요소는 `unobserve`로 관찰 해제 |
+| 입력 칸 | 3개 칸에 같은 코드를 따로 쓰면 누락 · 중복이 생기기 쉬움 | `fieldNames.forEach`로 칸마다 정확히 1번씩 연결 |
 
 ### 12.1 햄버거 메뉴 토글
 
@@ -641,12 +711,13 @@ let currentTheme = localStorage.getItem(THEME_KEY) || (systemPrefersDark ? 'dark
 // 상태 → 화면
 const renderTheme = () => {
   const html = document.documentElement;
-  if (currentTheme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else {
-    html.removeAttribute('data-theme');
-  }
-  themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+  const isDark = currentTheme === 'dark';
+
+  html.classList.toggle('dark', isDark);          // 클래스 토글 (CSS html.dark)
+  html.setAttribute('data-theme', currentTheme);  // 속성도 함께 맞춤 (CSS [data-theme="dark"])
+
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-pressed', isDark);
 };
 
 // 이벤트 → 상태 변경 → 저장 → 화면
@@ -665,9 +736,9 @@ renderTheme();  // 페이지를 열 때 저장된 테마로 한 번 그리기
 | 이벤트 | 🌙 / ☀️ 버튼 `click` |
 | 상태 변경 | `currentTheme`: `'light'` ↔ `'dark'` |
 | 상태 유지 | `localStorage.setItem('theme', currentTheme)` |
-| 화면 업데이트 | `renderTheme()` → `<html data-theme="dark">` 추가 · 제거, 버튼 아이콘 변경 → CSS 변수 세트 교체 |
+| 화면 업데이트 | `renderTheme()` → `html.classList.toggle('dark', isDark)` + `data-theme` 속성 갱신, 버튼 아이콘 · `aria-pressed` 변경 → CSS 변수 세트 교체 |
 
-화면을 그리는 코드를 `renderTheme()` 하나로 모아서, **처음 열 때와 버튼을 누를 때 같은 함수**를 호출하도록 했습니다.
+화면을 그리는 코드를 `renderTheme()` 하나로 모아서, **처음 열 때와 버튼을 누를 때 같은 함수**를 호출하도록 했습니다. `classList.toggle`의 두 번째 인자에 상태(`isDark`)를 넘겨, 클래스가 상태와 항상 일치하게 했습니다.
 
 ![다크 모드](./screenshots/dark-desktop.png)
 
@@ -734,6 +805,22 @@ contactForm.addEventListener('submit', (event) => {
 - 에러 메시지는 `textContent`로 각 입력 칸 바로 아래 `<p class="error-message">`에 표시합니다.
 - 칸 이름 목록(`Object.keys(validators)`)을 `forEach`로 순회해 세 칸에 같은 `input` 이벤트를 연결했습니다.
 
+### 15.3 메시지 접근성
+
+```html
+<input type="email" id="email" name="email" aria-describedby="email-error">
+<p class="error-message" id="email-error"></p>
+
+<p class="success-message" id="success-message" role="status"></p>
+```
+
+| 속성 | 효과 |
+|---|---|
+| `aria-describedby="email-error"` | 입력 칸에 포커스하면 화면 읽기 프로그램이 칸 이름과 함께 **아래 에러 메시지까지** 읽어 줌 |
+| `aria-invalid` (JS) | 검사 결과에 따라 `true` · `false`로 바꿔 "잘못된 입력" 상태를 전달 |
+| `role="status"` | 성공 메시지가 나타나면 현재 읽던 내용을 끊지 않고 이어서 알려 줌 |
+| 포커스 이동 (JS) | 제출 실패 시 첫 번째 오류 칸으로 포커스를 옮겨 바로 수정할 수 있게 함 |
+
 ![폼 제출 코드](./screenshots/code-form.png)
 
 > 📸 **증빙:** `event.preventDefault()`, `filter`로 오류 칸 추출, 템플릿 리터럴 성공 메시지 (요구사항: 필수값 · 이메일 검증, 에러 메시지, preventDefault, 성공 메시지)
@@ -763,6 +850,17 @@ const projectsState = {
 | `success` | 응답 성공, 표시할 저장소 1개 이상 | 프로젝트 카드 (`article`) 목록 |
 | `empty` | 응답 성공, 표시할 저장소 0개 | "📭 표시할 프로젝트가 없습니다." |
 | `error` | 네트워크 오류, 403, 그 외 실패 응답 | "프로젝트를 불러올 수 없습니다." + 원인 + **다시 시도** 버튼 |
+
+**상태 항목별 책임**
+
+| 항목 | 누가 바꾸나 | 무엇을 결정하나 |
+|---|---|---|
+| `status` | `fetchProjects()` | 상태 메시지 영역에 무엇을 그릴지 (스피너 / 에러 / 빈 메시지 / 없음), 필터 버튼을 보여줄지 |
+| `repos` | `fetchProjects()` (응답 성공 시) | 카드로 만들 원본 데이터, 필터 버튼의 언어 목록 |
+| `errorMessage` | `fetchProjects()`의 `catch` | 에러 화면에 표시할 원인 |
+| `filter` | 필터 버튼 클릭, 새 데이터 수신 시 `'all'`로 초기화 | `repos` 중 어떤 카드를 보여줄지 |
+
+네 값을 한 객체에 모으고 화면은 `renderProjects()` 한 곳에서만 바꾸도록 했습니다. 상태를 바꾸는 곳(요청 · 클릭)과 그리는 곳이 분리되어, 예를 들어 필터가 선택된 상태에서 에러가 나도 "에러 화면에 필터 버튼이 남는" 식의 어긋남이 생기지 않습니다.
 
 ### 16.2 fetch · async/await · try/catch
 
@@ -794,6 +892,14 @@ async function fetchProjects() {
   renderProjects();
 }
 ```
+
+| 응답 상황 | 판별 | 결과 상태 | 화면 |
+|---|---|---|---|
+| 네트워크 끊김 · 서버 응답 없음 | `fetch`가 예외 발생 → `catch` | `error` | 브라우저 오류 메시지 + 다시 시도 |
+| 요청 한도 초과 | `response.status === 403` → `throw` | `error` | "요청 한도(시간당 60회)를 넘었어요 (403)" + 다시 시도 |
+| 그 외 실패 (404, 500 등) | `!response.ok` → `throw` | `error` | "응답 오류 (상태 코드)" + 다시 시도 |
+| 성공, 표시할 저장소 있음 | `repos.length > 0` | `success` | 필터 버튼 + 카드 목록 |
+| 성공, 표시할 저장소 없음 | `repos.length === 0` | `empty` | "표시할 프로젝트가 없습니다." |
 
 - `fetch`는 404 · 403 같은 실패 응답에도 예외를 던지지 않기 때문에, `response.ok`와 `response.status`를 직접 확인해 `throw`로 `catch`에 넘겼습니다.
 - 레이트 리밋(403)은 원인을 알 수 있도록 별도 메시지로 안내합니다.
@@ -833,6 +939,28 @@ projectsGrid.innerHTML = visibleRepos.map(createProjectCard).join('');
 | `filter` | 포크 저장소와 연습용 저장소(`HIDDEN_REPOS`) 제외 |
 | `escapeHTML` | `innerHTML`에 넣기 전 `<`, `>`, `&`, `"`, `'`를 치환해 의도치 않은 HTML 해석 방지 |
 
+**변환 전후 데이터 예시**
+
+```js
+// ① API 응답 (저장소 1개, 일부만 표시)
+{ "name": "element-quiz", "fork": false, "language": "Python",
+  "description": null, "stargazers_count": 0,
+  "updated_at": "2026-11-12T...", "html_url": "https://github.com/kangyerimi/element-quiz", ... }
+
+// ② filter: fork가 false이고 숨김 목록에 없으므로 통과
+// ③ map(createProjectCard): 필요한 6개 값만 꺼내 HTML 문자열로 변환
+'<article class="project-card">
+   <h3 class="project-title">element-quiz</h3>
+   <p class="project-desc">설명이 아직 없어요.</p>          ← description이 null이면 기본 문구
+   <ul class="project-meta"><li>💻 Python</li><li>⭐ 0</li><li>🕒 2026. 11. 12.</li></ul>
+   <a href="https://github.com/kangyerimi/element-quiz" ...>GitHub에서 보기 →</a>
+ </article>'
+
+// ④ join('') → 카드 문자열을 하나로 합쳐 projectsGrid.innerHTML에 한 번에 넣음
+```
+
+카드 하나를 만드는 일을 `createProjectCard(저장소) → HTML` 함수 하나에 맡겨, 같은 입력이면 항상 같은 카드가 나오도록 했습니다. React에서 데이터를 props로 받아 화면 조각을 반환하는 컴포넌트와 같은 역할입니다.
+
 ### 16.4 상태별 화면 검증
 
 성공 응답만 받으면 나머지 상태를 확인할 수 없어서, 상태를 강제로 만드는 테스트 스위치를 두었습니다. 확인 후에는 `''`로 되돌렸습니다.
@@ -847,7 +975,9 @@ const TEST_MODE = '';  // '' 평소 / 'loading' 로딩 고정 / 'error' 강제 �
 
 > 📸 **증빙:** `TEST_MODE`를 `loading` · `error` · `empty`로 바꿔 확인한 상태별 UI (요구사항: 로딩 · 에러 · 빈 상태 UI 표현)
 >
-> ✅ 성공 상태(프로젝트 카드 목록)는 배포 사이트에서 확인할 수 있습니다.
+![성공 상태](./screenshots/projects-success.png)
+
+> 📸 **증빙:** 성공 상태. 언어 필터 버튼과 저장소 카드 4개(`article`)가 그려짐 (요구사항: 성공 상태 카드 리스트 렌더링)
 
 ---
 
@@ -930,12 +1060,31 @@ let currentTheme = localStorage.getItem(THEME_KEY) || (systemPrefersDark ? 'dark
 
 | # | 기능 | 이벤트 | 상태 변경 | 화면 업데이트 |
 |---|---|---|---|---|
-| 1 | 다크 모드 | 🌙 버튼 `click` | `currentTheme`: light ↔ dark (+ localStorage) | `data-theme` 속성 → CSS 변수 세트 교체 |
+| 1 | 다크 모드 | 🌙 버튼 `click` | `currentTheme`: light ↔ dark (+ localStorage) | `classList.toggle('dark')` + `data-theme` → CSS 변수 세트 교체 |
 | 2 | GitHub API | 페이지 로드, 다시 시도 `click` | `status`: loading → success / error / empty | 스피너 / 카드 / 에러 + 버튼 / 빈 메시지 |
 | 3 | 폼 검사 | `submit`, `input` | `formErrors`: 칸별 에러 문장 | 에러 메시지 `textContent`, `.invalid` 테두리 |
 | 4 | 언어 필터 | 필터 버튼 `click` | `filter`: all → 언어 | `filter()`로 고른 카드만 다시 렌더링 |
 | 5 | 햄버거 메뉴 | ☰ `click` | `isMenuOpen`: false ↔ true | `.active` → 메뉴 표시, ☰ → ✕ |
 | 6 | 스크롤 반응 | `scroll` | `scrollY` 값 | `.scrolled` 헤더 배경, `.show` 탑 버튼 |
+
+```mermaid
+flowchart LR
+  A["👆 이벤트<br/>click · submit · input · scroll · 페이지 로드"] --> B["📦 상태 변경<br/>currentTheme · formErrors<br/>projectsState · isMenuOpen"]
+  B --> C["🎨 렌더 함수<br/>renderTheme()<br/>renderFieldError()<br/>renderProjects()"]
+  C --> D["🖥 DOM 업데이트<br/>classList · textContent<br/>innerHTML · 속성"]
+  B -. 다크 모드만 .-> E[("💾 localStorage")]
+  E -. 페이지 로드 시 복원 .-> B
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> loading: 페이지 로드 / 다시 시도
+  loading --> success: 응답 성공, 저장소 1개 이상
+  loading --> empty: 응답 성공, 저장소 0개
+  loading --> error: 네트워크 오류 · 403 · 실패 응답
+  error --> loading: 다시 시도 클릭
+  success --> success: 필터 클릭 (filter 변경)
+```
 
 모든 흐름에서 **상태를 먼저 바꾸고, 화면은 상태를 보고 다시 그리는** 순서를 지켰습니다. 특히 2 · 4번은 `renderProjects()` 하나가 상태 전체를 보고 Projects 섹션을 처음부터 다시 그립니다. 이 구조는 React의 "state가 바뀌면 컴포넌트를 다시 렌더링한다"는 흐름과 같습니다.
 
@@ -1081,6 +1230,17 @@ body {
 
 ---
 
+### 트러블슈팅 9: 화면에 `!-- 언어별 필터 버튼이 들어갈 자리 (보너스) -->` 글자가 노출됨
+
+| 단계 | 내용 |
+|---|---|
+| **문제** | 배포 사이트 Projects 섹션의 필터 버튼 위에 주석 문장이 그대로 보임 |
+| **원인** | 주석을 붙여넣으면서 맨 앞 `<`가 빠져 `!-- ... -->`가 됨. `<!--`로 시작하지 않으면 브라우저는 주석이 아니라 일반 텍스트로 처리 |
+| **해결** | `<!-- 언어별 필터 버튼이 들어갈 자리 (보너스) -->`로 수정 후 재배포 |
+| **배운 점** | 주석은 화면에 보이지 않는다는 전제 때문에 오히려 오류를 놓치기 쉽다. 배포 후 실제 화면에서 섹션별로 한 번 더 확인한다 |
+
+---
+
 ## 21. 검증 방법 요약
 
 | 항목 | 검증 방법 | 확인한 것 | 증거 위치 |
@@ -1097,6 +1257,7 @@ body {
 | 스크롤 반응 | 60px · 300px 전후로 스크롤 | 헤더 배경, 탑 버튼 표시 · 클릭 | [13.1](#131-네비게이션-배경-변경과-스크롤-탑-버튼) |
 | 스크롤 애니메이션 | 새로고침 후 천천히 스크롤 | About · Skills · 폼이 아래에서 나타남 | [13.2](#132-스크롤-애니메이션) |
 | 다크 모드 유지 | 전환 후 `F5`, 응용 프로그램 탭 | `theme: dark` 저장, 새로고침 후 유지 | [14장](#14-다크-모드와-로컬스토리지) |
+| 테마 클래스 토글 | 전환 후 요소 탭에서 `<html>` 확인 | `class="dark"` · `data-theme="dark"` 추가 / 라이트 전환 시 클래스 제거 | [14장](#14-다크-모드와-로컬스토리지) |
 | 폼 검사 | 빈칸 · 공백 · `abc` · 정상 입력 | 칸별 에러, 실시간 재검사, 주소 변화 없음, 성공 메시지 | [15장](#15-폼-유효성-검사) |
 | API 상태 | `TEST_MODE` 4가지, 다시 시도 클릭 | 로딩 · 성공 · 에러 · 빈 상태 UI | [16.4](#164-상태별-화면-검증) |
 | 언어 필터 | 전체 · Python · Dockerfile 클릭 | 선택 언어 카드만 표시, 버튼 강조 | [17.1](#171-언어별-프로젝트-필터) |
@@ -1182,7 +1343,29 @@ button.addEventListener('click', toggleTheme);            // ② 이벤트 연�
 | 폼 실제 전송 (보너스 미구현) | 화면에 성공 메시지만 표시 | Formspree 또는 EmailJS로 실제 이메일 전송, 전송 중 · 실패 상태 UI 추가 |
 | API 요청 횟수 | 새로고침마다 GitHub API 호출 (시간당 60회 제한) | `sessionStorage`에 응답을 잠시 저장해 같은 세션에서는 재사용 |
 | 다크 모드 첫 화면 | 다크 모드 사용자가 새로고침하면 아주 잠깐 라이트 화면이 보일 수 있음 | `<head>`에서 테마를 먼저 적용하는 짧은 스크립트 추가 |
-| 접근성 | 상태 메시지가 바뀌어도 화면 읽기 프로그램에 알리지 않음 | 상태 · 성공 메시지 영역에 `aria-live="polite"` 추가 |
+
+---
+
+## 24. 평가 피드백 반영 내역
+
+1차 평가(87점)에서 받은 피드백을 다음과 같이 반영했습니다.
+
+| # | 항목 | 결과 | 피드백 | 반영 | 위치 |
+|---|---|---|---|---|---|
+| 2 | 다크 모드 | **FAIL** | 클래스 토글 요건 누락, 루트 테마 전환을 클래스 기반으로 통일 | `html.classList.toggle('dark', isDark)` 추가, CSS에 `html.dark` 선택자 연결 (**코드 수정**) | [9.2](#92-다크-모드-변수-data-themedark), [14장](#14-다크-모드와-로컬스토리지) |
+| 15 | 모바일 퍼스트 | **FAIL** | 성능 최적화 · 초기 로딩 이점 설명 부족 | 모바일 퍼스트의 스타일 계산 이점 비교표, 초기 로딩 최적화 표 추가, 프로필 이미지 `width` · `height` · `loading="lazy"` 적용 (**코드 수정**) | [11.1](#111-모바일-퍼스트와-브레이크포인트) |
+| 1 | 반응형 | PASS | 태블릿 · 데스크톱 기준 명시 | 브레이크포인트 표, CSS 주석 | [11.1](#111-모바일-퍼스트와-브레이크포인트) |
+| 3 | 인터랙션 | PASS | 스크롤 기준값 설명 보강 | 기준값별 "정한 이유" 열 추가 | [7장](#7-기준값) |
+| 4 | API 상태 UI | PASS | 성공 상태 캡처 명시 | 성공 상태 스크린샷 추가 | [16.4](#164-상태별-화면-검증) |
+| 5 | 폼 | PASS | 메시지 접근성 속성 보강 | `aria-describedby`, `role="status"` 적용 (**코드 수정**) | [15.3](#153-메시지-접근성) |
+| 7 | 시맨틱 | PASS | `article` 역할 · 섹션별 역할 | 섹션별 역할 표 추가 | [8.1](#81-구조-설계-기준) |
+| 8 | CSS 변수 | PASS | 간격 변수 활용 예시 | 간격 변수 사용 코드 추가 | [9.1](#91-root-변수-정의) |
+| 9 | 이벤트 | PASS | 중복 등록 제어 사례 | 상황별 중복 방지 표 추가 | [12.0](#120-javascript-작성-규칙) |
+| 10 | 상태-렌더링 | PASS | 흐름도 추가 | 이벤트-상태-렌더링 흐름도, API 상태 전이도 추가 | [18장](#18-상태--렌더링-흐름-정리) |
+| 11 | 비동기 | PASS | 성공 · 실패 분기 표 | 응답 상황별 분기 표 추가 | [16.2](#162-fetch--asyncawait--trycatch) |
+| 12 | map · filter | PASS | 변환 전후 데이터 예시 | API 응답 → 카드 HTML 변환 예시 추가 | [16.3](#163-카드-렌더링-map--구조분해-할당--템플릿-리터럴) |
+| 13 | Flexbox · Grid | PASS | 유연성 비교, 레이아웃별 적용 이유 | 비교 행 · 레이아웃별 선택 이유 표 추가 | [10.3](#103-flexbox와-grid를-나눈-기준) |
+| 14 | 상태 관리 | PASS | 상태 항목별 책임 | `projectsState` 항목별 책임 표 추가 | [16.1](#161-상태-설계) |
 
 ---
 
